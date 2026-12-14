@@ -6,10 +6,15 @@ import { FullScreenProvider } from "./lib/FullScreenContext"; // Ensure the corr
 import LoginPage from "./components/others/LoginPage.jsx";
 import DomainPage from "./components/others/DomainPage.jsx";
 import LandingPage from "./components/others/LandingPage.jsx";
+import MarketingPage from "./components/others/MarketingPage.jsx";
 
 const router = createHashRouter([
   {
     path: "/",
+    element: <MarketingPage />,
+  },
+  {
+    path: "/login",
     element: <LoginPage />,
   },
   {

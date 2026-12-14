@@ -16,6 +16,23 @@ the signed webhook updates the read-only `subscriptions/{userId}` document.
 Dark mode is available only while that document has an `active` or `trialing`
 status.
 
+### Public Paddle review pages
+
+The site includes public pricing, terms, privacy, and refund pages. After
+deploying, verify that each page opens over HTTPS without signing in, then use
+the corresponding URLs for your configured domain:
+
+- `https://YOUR_DOMAIN/pricing/`
+- `https://YOUR_DOMAIN/terms/`
+- `https://YOUR_DOMAIN/privacy/`
+- `https://YOUR_DOMAIN/refund/`
+
+The current GitHub Pages project deployment uses the `/Notive/` path, so its
+page URLs are under `https://imranafis.github.io/Notive/`. Configure and verify
+your own custom domain in the hosting provider before entering that domain in
+Paddle. The Vite build uses relative asset paths so it can be served from the
+project path or a custom domain root.
+
 ### Configure Paddle
 
 1. In Paddle, create monthly and yearly recurring prices in USD at **$2/month**
