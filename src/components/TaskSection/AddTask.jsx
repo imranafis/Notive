@@ -59,7 +59,7 @@ const AddTask = ({
       setBreakdownContent(selectedItem.breakdown || "");
       setSelectedStatus(selectedItem.status || "unchecked");
       setSelectedDate(
-        selectedItem.deadline ? dayjs(selectedItem.deadline.toDate()) : null
+        selectedItem.deadline ? dayjs(selectedItem.deadline.toDate()) : null,
       );
 
       // Then initialize editors
@@ -69,7 +69,7 @@ const AddTask = ({
       if (Aditor_Task_Checkbox.current) {
         initializeAditorCheckbox(
           Aditor_Task_Checkbox.current,
-          selectedItem.breakdown || ""
+          selectedItem.breakdown || "",
         );
       }
 
@@ -78,12 +78,12 @@ const AddTask = ({
       const parser = new DOMParser();
       const docNote = parser.parseFromString(
         selectedItem.note || "",
-        "text/html"
+        "text/html",
       );
       const noteContent = docNote.querySelector(".inputContent")?.innerText;
       const docbreakdown = parser.parseFromString(
         selectedItem.breakdown || "",
-        "text/html"
+        "text/html",
       );
       const breakdownContent =
         docbreakdown.querySelector(".inputContent")?.innerText;
@@ -115,7 +115,7 @@ const AddTask = ({
       const tagSuggestionsQuery = query(
         collection(db, userID),
         where("category", "==", "goal"),
-        where("subCategory", "==", "project")
+        where("subCategory", "==", "project"),
       );
 
       const snapshot = await getDocs(tagSuggestionsQuery);
@@ -135,7 +135,7 @@ const AddTask = ({
     setActiveSection((prev) =>
       prev.includes(section)
         ? prev.filter((s) => s !== section)
-        : [...prev, section]
+        : [...prev, section],
     );
   };
 
@@ -159,7 +159,7 @@ const AddTask = ({
     userID,
     goalId,
     lineId,
-    newStatus
+    newStatus,
   ) => {
     try {
       const breakdownRef = doc(db, userID, goalId);
@@ -181,7 +181,7 @@ const AddTask = ({
       const subLine = lineElement.querySelector(".sub-line");
       if (subLine) {
         const subSpans = lineElement.querySelectorAll(
-          ".sub-Head .checkboxLabel span"
+          ".sub-Head .checkboxLabel span",
         );
         subSpans.forEach((span) => {
           span.classList.remove("checked", "unchecked");
@@ -203,7 +203,8 @@ const AddTask = ({
     try {
       const userID = getUser().uid;
       const taskRef = doc(db, userID, selectedItem.id);
-      const doneDate = newStatus === "checked" ? dayjs().format("DD-MM-YY") : "";
+      const doneDate =
+        newStatus === "checked" ? dayjs().format("DD-MM-YY") : "";
 
       if (
         selectedItem.goalId &&
@@ -213,7 +214,7 @@ const AddTask = ({
           userID,
           selectedItem.goalId,
           selectedItem.id,
-          newStatus
+          newStatus,
         );
       }
 
@@ -232,7 +233,7 @@ const AddTask = ({
               doneDate,
               dailySpaceDate: dayjs().format("DD-MM-YY"),
             }
-          : prev
+          : prev,
       );
     } catch (error) {
       console.error("Failed to update task status:", error);
@@ -401,7 +402,7 @@ const AddTask = ({
         draggable: false,
         pauseOnHover: false,
         hideProgressBar: true,
-      }
+      },
     );
   };
 
@@ -573,7 +574,10 @@ const AddTask = ({
         {selectedItem && (
           <div className="taskStatusControls">
             {selectedStatus === "working" ? (
-              <button type="button" onClick={() => updateTaskStatus("unchecked")}>
+              <button
+                type="button"
+                onClick={() => updateTaskStatus("unchecked")}
+              >
                 Pause
               </button>
             ) : (
