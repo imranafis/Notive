@@ -417,3 +417,59 @@ h4 {
     opacity: 1;
   }
 }
+
+body.notive-dark-mode {
+  --light: #292c33;
+  --dark: #e7e9ef;
+  --gray: #b1b5c2;
+  --side-panel: #20232a;
+  --main-panel: #17191f;
+  color: #e7e9ef;
+  background: #17191f;
+}
+
+body.notive-dark-mode .actionPanel {
+  background-color: var(--side-panel);
+}
+
+body.notive-dark-mode .contentPanel {
+  background-color: var(--main-panel);
+}
+
+body.notive-dark-mode .sectionLabel,
+body.notive-dark-mode .sectionBtn {
+  color: #e7e9ef;
+}
+
+body.notive-dark-mode .noteContainer,
+body.notive-dark-mode .NoteContainer,
+body.notive-dark-mode .NoteSection,
+body.notive-dark-mode .taskContainer,
+body.notive-dark-mode .goalContainer,
+body.notive-dark-mode .goalSection.Habit,
+body.notive-dark-mode .goalSection.Project,
+body.notive-dark-mode .taskSection,
+body.notive-dark-mode .journalContainer,
+body.notive-dark-mode .bulletContainer,
+body.notive-dark-mode .tagContainer,
+body.notive-dark-mode .Aditor,
+body.notive-dark-mode .Aditor_AddNote,
+body.notive-dark-mode .Aditor_Note,
+body.notive-dark-mode .Aditor_Journal,
+body.notive-dark-mode .Aditor_Task_Point,
+body.notive-dark-mode .Aditor_Task_Checkbox,
+body.notive-dark-mode .Aditor_NoteSection,
+body.notive-dark-mode .Aditor_Goal,
+body.notive-dark-mode .Aditor_Goal_Checkbox,
+body.notive-dark-mode .Aditor_Task,
+body.notive-dark-mode .Aditor_Point_BulletJournal {
+  background-color: #22252d;
+  color: #e7e9ef;
+}
+
+body.notive-dark-mode input,
+body.notive-dark-mode textarea,
+body.notive-dark-mode select,
+body.notive-dark-mode [contenteditable="true"] {
+  color: #e7e9ef;
+}

@@ -1,0 +1,127 @@
+.billingBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 20, 28, 0.62);
+}
+
+.billingDialog {
+  position: relative;
+  width: min(100%, 620px);
+  max-height: min(90vh, 760px);
+  overflow: auto;
+  padding: 2rem;
+  border-radius: 20px;
+  background: #fff;
+  color: #24263a;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+.billingClose {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 1.8rem;
+  color: #626477;
+  cursor: pointer;
+}
+
+.billingEyebrow {
+  color: var(--large);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.billingDialog h2 {
+  margin: 0.5rem 2rem 0.4rem 0;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+}
+
+.billingIntro,
+.billingMethods {
+  color: #626477;
+  font-size: 0.9rem;
+}
+
+.billingStatus {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: #f3f5f8;
+  font-size: 0.9rem;
+}
+
+.billingPlans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.billingPlan {
+  padding: 1.1rem;
+  border: 1px solid #e1e3e9;
+  border-radius: 14px;
+}
+
+.billingPlan h3 {
+  font-size: 1rem;
+}
+
+.billingPrice {
+  margin-top: 0.65rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.billingPrice span {
+  color: #626477;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.billingPlanNote {
+  min-height: 1.3rem;
+  color: #3c8b53;
+  font-size: 0.78rem;
+}
+
+.billingSubscribe {
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.billingSubscribe:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.billingMethods {
+  margin-top: 1.25rem;
+  line-height: 1.55;
+}
+
+.billingError {
+  margin-top: 0.75rem;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .billingDialog {
+    padding: 1.5rem 1rem;
+  }
+
+  .billingPlans {
+    grid-template-columns: 1fr;
+  }
+}

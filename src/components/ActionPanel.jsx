@@ -11,6 +11,9 @@ import {
   faPlus,
   faCompress,
   faExpand,
+  faMoon,
+  faSun,
+  faCreditCard,
 } from "@fortawesome/free-solid-svg-icons";
 
 const NAV_ITEMS = [
@@ -26,6 +29,10 @@ function ActionPanel({
   setActiveSection,
   addSection,
   setAddSection,
+  onOpenBilling,
+  isDarkMode,
+  isSubscribed,
+  onToggleDarkMode,
 }) {
   const { isFullScreen, toggleFullScreen } = useFullScreen();
 
@@ -69,6 +76,37 @@ function ActionPanel({
       <div className="sectionBtn" onClick={toggleFullScreen}>
         <FontAwesomeIcon icon={isFullScreen ? faCompress : faExpand} />
       </div>
+
+      <button
+        type="button"
+        className="sectionBtn"
+        onClick={onOpenBilling}
+        aria-label="Subscription and billing"
+      >
+        <FontAwesomeIcon icon={faCreditCard} />
+        {!isFullScreen && <span className="sectionLabel">Subscription</span>}
+      </button>
+      <button
+        type="button"
+        className="sectionBtn"
+        onClick={isSubscribed ? onToggleDarkMode : onOpenBilling}
+        aria-label={
+          isSubscribed
+            ? `${isDarkMode ? "Disable" : "Enable"} dark mode`
+            : "Subscribe to unlock dark mode"
+        }
+      >
+        <FontAwesomeIcon icon={isDarkMode ? faSun : faMoon} />
+        {!isFullScreen && (
+          <span className="sectionLabel">
+            {isSubscribed
+              ? isDarkMode
+                ? "Light mode"
+                : "Dark mode"
+              : "Unlock dark mode"}
+          </span>
+        )}
+      </button>
     </>
   );
 }
